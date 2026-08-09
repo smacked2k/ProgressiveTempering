@@ -123,6 +123,57 @@ namespace {
         return false;
     }
 
+    // Failure needs a sound: a notification alone is easy to miss, and losing an item to a
+    // roll should land. Vanilla has no "your gear broke" cue - it has no durability - so
+    // these are the closest existing ones, both UI-category and 2D so they play flat rather
+    // than positionally. Base-game masters, the safe exception to owning your own records.
+    //
+    // They are SNDR with no SOUN wrapper anywhere in the load order, so Papyrus could not
+    // reach them; BSAudioManager takes the descriptor's form id directly.
+    void PlayFailureSound(bool a_destroyed) {
+        const auto cfg = Config::GetSingleton();
+        if (!cfg->failureSound) return;
+
+        const auto audio = RE::BSAudioManager::GetSingleton();
+        if (!audio) return;
+
+        // The break cue is the mod's OWN descriptor, pointing at vanilla's audio file, so a
+        // replacer that overrides UIEnchantingItemDestroy cannot change it. (A loose-file
+        // replacement of the .wav itself still reaches it - only the record is owned.)
+        //
+        // Play reports whether it actually started, so the descriptor is tried directly,
+        // then by form id, then vanilla's - rather than assuming one of them worked. The
+        // owned record resolved fine and still produced no sound, so silence here is a
+        // property of the record or the lookup, not of the call site.
+        if (a_destroyed) {
+            bool played = false;
+            if (cfg->breakSound) {
+                played = audio->Play(static_cast<RE::BSISoundDescriptor*>(cfg->breakSound));
+                if (!played) played = audio->Play(cfg->breakSound->GetFormID());
+            }
+            if (!played) {
+                played = audio->Play(0x000C8C76);  // UIEnchantingItemDestroy
+                logger::info("    -> break sound: owned descriptor silent, used vanilla ({})",
+                             played);
+            }
+            return;
+        }
+
+        // UILockpickingPickBreak - a short metallic snap, for a failure the item survived.
+        audio->Play(0x000C1916);
+    }
+
+    // Every stack of this form with its true health, so a report of "it changed two items"
+    // can be settled from the data instead of from what the crafting list happened to draw.
+    void LogStacks(RE::TESForm* a_form, const char* a_when) {
+        if (!a_form) return;
+        std::string out;
+        for (const auto& stack : CollectStacks(a_form))
+            out += std::format("[{} units={} count={}] ", static_cast<void*>(stack.list),
+                               stack.units, stack.count);
+        logger::info("    -> stacks {}: {}", a_when, out.empty() ? "(none with extra data)" : out);
+    }
+
     void Notify(const std::string& a_message) {
         if (Config::GetSingleton()->notifications) RE::DebugNotification(a_message.c_str());
     }
@@ -136,6 +187,35 @@ int TemperGate::LiveUnitsFor(RE::TESForm* a_form, int a_expectedLevel) {
         if (lowest < 0 || stack.units < lowest) lowest = stack.units;
     }
     return lowest;
+}
+
+bool TemperGate::RepairToBandTop(RE::TESForm* a_form, int a_expectedLevel) {
+    if (!a_form) return false;
+
+    const int top = Units::TopOfBand(a_expectedLevel);
+
+    // The most-worn matching stack, so repeated visits repair one piece at a time rather
+    // than silently restoring a whole pile from a single ingot.
+    RE::ExtraDataList* worst = nullptr;
+    int worstUnits = top;
+    for (const auto& stack : CollectStacks(a_form)) {
+        if (Units::LevelFromUnits(stack.units) != a_expectedLevel) continue;
+        if (stack.units < worstUnits) {
+            worstUnits = stack.units;
+            worst = stack.list;
+        }
+    }
+    if (!worst) return false;
+
+    WriteUnits(worst, top);
+
+    // Read it back off the same list. A write that silently fails to stick would look
+    // exactly like a repair that worked, and the item would still be worn next visit.
+    const int after = ReadUnits(worst);
+    logger::info("    -> REPAIR at ceiling: '{}' {} -> {} (level {}), readback {}{}",
+                 a_form->GetName(), worstUnits, top, a_expectedLevel, after,
+                 after == top ? "" : "  <-- WRITE DID NOT STICK");
+    return true;
 }
 
 int TemperGate::LowestSnapshotUnitsFor(RE::TESForm* a_form) {
@@ -299,7 +379,9 @@ void TemperGate::OnTempered(RE::TESForm* a_form) {
     if (ceilingLevel <= preLevel) {
         const int repaired = Units::TopOfBand(preLevel);
         logger::info("    -> ceiling at or below current level; repair only -> {}", repaired);
+        LogStacks(a_form, "before");
         if (!cfg->dryRun && repaired != postUnits) WriteUnits(target.list, repaired);
+        LogStacks(a_form, "after");
         _snapshot[target.list] = { a_form, cfg->dryRun ? postUnits : repaired, target.count };
         return;
     }
@@ -366,6 +448,7 @@ void TemperGate::OnTempered(RE::TESForm* a_form) {
         logger::info("    -> FAILED, but protected. Downgrading {} -> {} (units {}).",
                      preLevel, droppedLevel, droppedUnits);
 
+        PlayFailureSound(false);
         if (droppedLevel == preLevel) {
             Notify(std::string(a_form->GetName()) + " survived the attempt.");
         } else {
@@ -378,6 +461,7 @@ void TemperGate::OnTempered(RE::TESForm* a_form) {
 
     if (broke) {
         logger::info("    -> FAILED. Destroying this exact stack.");
+        PlayFailureSound(true);
         _snapshot.erase(target.list);
         Notify(std::string(a_form->GetName()) + " was ruined!");
         if (const auto player = RE::PlayerCharacter::GetSingleton()) {

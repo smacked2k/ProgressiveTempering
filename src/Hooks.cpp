@@ -1,5 +1,6 @@
 #include "Hooks.h"
 
+#include "PreviewFix.h"
 #include "TemperGate.h"
 
 namespace {
@@ -42,10 +43,14 @@ namespace {
         RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* a_event,
                                               RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override {
             if (a_event && a_event->menuName == RE::CraftingMenu::MENU_NAME) {
-                if (a_event->opening)
+                if (a_event->opening) {
                     TemperGate::SnapshotInventory();
-                else
+                    PreviewFix::ResetProbe();
+                    PreviewFix::OnMenuOpened();
+                }
+                else {
                     TemperGate::ClearSnapshot();
+                }
             }
             return RE::BSEventNotifyControl::kContinue;
         }

@@ -61,6 +61,15 @@ public:
     // bench action becomes a free repair instead of a temper attempt.
     int repairBandThreshold{ 1 };
 
+    // Play a sound when an attempt fails - one cue for a ruined item, a lighter one for a
+    // protected item that only lost levels.
+    bool failureSound{ true };
+    // The mod's own descriptor, so a sound replacer overriding vanilla's cannot change the
+    // break cue. Falls back to vanilla's UIEnchantingItemDestroy if the ESP is absent - the
+    // DLL has to work before the plugin loads, as it does for the perk and the heart stone.
+    std::string         breakSoundForm{ "0x000802|ProgressiveTempering.esp" };
+    RE::BGSSoundDescriptorForm* breakSound{ nullptr };
+
     // --- Heart stones (Forgemaster) ---
     // Forgemaster's HJSMWICraftItem quest fragment runs
     //     Game.GetPlayer().RemoveItem(DLC2HeartStone, 1)
@@ -80,7 +89,13 @@ public:
     // The menu previews the full perk ceiling; these correct it to the real next step and
     // reword the confirmation prompt when the action is a repair.
     bool        fixPreview{ true };
+    bool        probeRows{ false };   // read-only row diagnostics
     bool        fixConfirmWording{ true };
+    // The engine greys out any row whose item is already at the perk ceiling, judging it
+    // "cannot be improved" from health alone. With a durability mod that is wrong: a worn
+    // item at the ceiling has real condition to restore, but the bench refuses to touch it,
+    // so top-tier gear can never be repaired. This re-enables exactly those rows.
+    bool        allowCeilingRepair{ true };
     std::string repairConfirmText{ "Do you want to repair this item?" };
     std::string temperConfirmText{ "Do you want to temper this item?  ({}% chance to succeed)" };
 

@@ -1,14 +1,14 @@
 [center][font=Georgia][size=6][color=#4682B4][b]PROGRESSIVE TEMPERING[/b][/color][/size][/font]
 
-[font=Verdana]Tempering takes an item straight to the best quality your perks allow, in one click. This makes it one level at a time, and every attempt can ruin the item.[/font][/center]
+[font=Verdana]Tempering in vanilla Skyrim takes an item straight to the best quality your perks allow, in one click. This makes it a configurable amount of levels at a time, and every attempt can downgrade or destroy the item.[/font][/center]
 
 [line]
 
 [size=5][color=#4682B4][font=Georgia][b]OVERVIEW[/b][/font][/color][/size]
 
-[font=Verdana]At a grindstone, vanilla hands you the maximum your smithing perks permit in a single action. There is no decision in it and nothing at stake — you press the button and the item is finished.
+[font=Verdana]At a grindstone, vanilla hands you the maximum your smithing perks permit in a single action. There is no decision in it and nothing at stake you press the button and the item is finished for a single ingot.
 
-Progressive Tempering makes each visit worth exactly one level, and gives each attempt a chance to destroy what you are working on. The chance climbs steeply with the level you are reaching for: the first few are near certain, and the last few are a real gamble. Getting a weapon to the top is a run of successes, not a button press.
+Progressive Tempering makes each temper attempt have a chance to succeed or fail, resulting in downgrading the temper level, or destroying it. Everything is configurable, including the amount of levels gained when you successfully temper an item. The chance climbs steeply with the level you are reaching for: the first few are near certain, and the last few are a real gamble.
 
 Your smithing skill and a new perk shrink the odds against you, but never remove them.[/font]
 
@@ -16,17 +16,17 @@ Your smithing skill and a new perk shrink the odds against you, but never remove
 
 [font=Georgia][size=5][color=#4682B4][b]HOW IT WORKS[/b][/color][/size][/font]
 
-[font=Verdana][b]One level per attempt[/b]
-Each bench action advances the item a single tier. Above the sixth tier it moves two at a time, so mods that add tiers past Legendary do not turn the climb into a grind.
+[font=Verdana][b]As many levels per attempt as you want[/b]
+Out of the box each bench action advances the item one tier, and two once you are past the sixth, so perk mods that add tiers beyond Legendary do not turn the climb into a grind. Both numbers are settings. Make it slower, make it faster, or make it the same the whole way up.
 
 [b]Every attempt can fail[/b]
-Failure destroys the item. The chance is set per target level, then reduced by your Smithing skill and by the Steady Hand perk. The confirmation prompt tells you the exact odds before you commit — no guessing, no wiki.
+What a failure costs depends on the item and on your settings. Ordinary gear is destroyed. Protected items lose levels instead, and a single switch extends that to everything, so nothing is ever destroyed and you are gambling progress rather than the item itself. The chance is set per target level, then reduced by your Smithing skill and by the Steady Hand perk. The confirmation prompt tells you the exact odds before you commit, so there is no guessing and no wiki.
 
-[b]Artifacts lose a level instead[/b]
-Daedric artifacts and quest items are protected: a failed attempt costs them a tier rather than destroying them. Anything else can be protected by tagging it with a keyword, so items from any mod can be added without touching a plugin.
+[b]Artifacts and quest items are protected[/b]
+Daedric artifacts and quest items lose a tier rather than being destroyed, and how many tiers a failure costs is configurable. Anything else can be protected by tagging it with a keyword, so items from any mod can be added without touching a plugin.
 
 [b]Damaged gear is repaired, not gambled[/b]
-If you use a durability mod, a worn item's bench visit repairs it instead — free, no roll. Wear can never force you into a gamble to fix your own equipment.
+If you use a durability mod, a worn item's bench visit repairs it instead - it costs the same materials a temper would, but there is no roll and nothing can be lost. Wear can never force you into a gamble to fix your own equipment. Gear already at the best quality your perks allow can be repaired too, which the bench normally refuses outright.
 
 [b]The menu tells the truth[/b]
 Vanilla previews the maximum your perks allow, which would be wrong for every item under this mod. The preview is corrected to the level you will actually get, and the prompt says "repair" when the action is a repair.[/font]
@@ -37,23 +37,23 @@ Vanilla previews the maximum your perks allow, which would be wrong for every it
 
 [font=Verdana]One perk, added to the Smithing tree at skill 40 through Perk Adjuster, so it slots into whatever perk overhaul you use without conflicting with it.
 
-It cuts the remaining failure chance by a fifth. Small on a safe attempt, and the difference between a coin flip and a favourite at the top end.
+By default it cuts the remaining failure chance by a fifth, and how much it helps is a setting like everything else. Small on an attempt that was already safe, and the difference between a coin flip and a favourite at the top end.
 
-The perk can be disabled entirely in the settings if you would rather not have it in your tree.[/font]
+The perk can be disabled entirely if you would rather not have it in your tree at all.[/font]
 
 [line]
 
 [font=Georgia][size=5][color=#4682B4][b]SETTINGS[/b][/color][/size][/font]
 
-[font=Verdana]Everything is adjustable in game through [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url], or by editing the ini. The menu shows your live odds as you tune, so you are reading real numbers rather than guessing at abstract ones.[/font]
+[font=Verdana]There are no fixed numbers in this mod. Every value below is adjustable in game through [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url], or by editing the ini, and changes take effect without a restart. The menu shows your live odds as you tune, so you are reading the real chance for your character rather than guessing at an abstract number.[/font]
 
 [spoiler][font=Verdana][b]Stepping[/b][/font]
 
 [list]
 [*][font=Verdana][color=#4682B4][b]Step size[/b][/color]
-[i][color=#ffffff]Levels gained per successful attempt.[/color][/i][/font][/*]
+[i][color=#ffffff]Levels gained per successful attempt. Default 1.[/color][/i][/font][/*]
 [*][font=Verdana][color=#4682B4][b]Large step above level[/b][/color]
-[i][color=#ffffff]Past this tier, use the larger step. Keeps the very top of the range from becoming a slog when a perk mod adds tiers beyond Legendary.[/color][/i][/font][/*]
+[i][color=#ffffff]Past this tier, use the larger step instead. Default is 2 levels above tier 6, which keeps the top of the range from becoming a slog when a perk mod adds tiers beyond Legendary.[/color][/i][/font][/*]
 [/list]
 [font=Verdana]
 [b]Break chance[/b][/font]
@@ -71,11 +71,11 @@ The perk can be disabled entirely in the settings if you would rather not have i
 
 [list]
 [*][font=Verdana][color=#4682B4][b]Downgrade all items[/b][/color]
-[i][color=#ffffff]Nothing is ever destroyed — every failure costs a level instead. Turns the mod from gambling your item into gambling your progress.[/color][/i][/font][/*]
+[i][color=#ffffff]Nothing is ever destroyed. Every failure costs levels instead, on everything, so you gamble your progress rather than the item.[/color][/i][/font][/*]
 [*][font=Verdana][color=#4682B4][b]Protect quest items[/b][/color]
 [i][color=#ffffff]On by default. A quest can check an item's state, so destroying one can break it.[/color][/i][/font][/*]
 [*][font=Verdana][color=#4682B4][b]Levels lost[/b][/color]
-[i][color=#ffffff]How far a protected item falls when an attempt fails.[/color][/i][/font][/*]
+[i][color=#ffffff]How far a protected item falls when an attempt fails. The drop is from the level it had, not the one it was reaching for.[/color][/i][/font][/*]
 [/list]
 [font=Verdana]
 [b]Crafting menu[/b][/font]
@@ -98,7 +98,7 @@ The perk can be disabled entirely in the settings if you would rather not have i
 [*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/109899][b]Equipment Durability System NG[/b][/url]
 [i][color=#ffffff]Gives gear condition that degrades with use, which is what makes the repair behaviour meaningful — without it nothing ever wears, so bench visits are only ever tempering. It also names the tiers past Legendary, which vanilla has no words for.[/color][/i][/font][/*]
 [*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/133089][b]Forgemaster[/b][/url]
-[i][color=#ffffff]Replaces smithing perks with quality tiers that reach far past Legendary, which is what gives the climb somewhere to go. On vanilla perks the ceiling is Legendary and the mod is simply "one level per attempt, with risk" — correct, but a much shorter ladder.
+[i][color=#ffffff]Replaces smithing perks with quality tiers that reach far past Legendary, which is what gives the climb somewhere to go. On vanilla perks the ceiling is Legendary, so everything still works, the ladder is just a much shorter one.
 
 The installer includes an optional patch for it. Forgemaster spends a heart stone on every craft, which is right when one temper finishes an item and wrong when it takes eight. The patch hands that job to this mod, which spends one only on a step that actually reaches Grandmaster.[/color][/i][/font][/*]
 [/list]

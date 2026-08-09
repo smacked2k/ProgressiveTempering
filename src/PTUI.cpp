@@ -146,6 +146,10 @@ void __stdcall PTUI::RenderFailure() {
         Text("A quest can check an item's state, so destroying one can break it.");
 
         Spacing();
+        if (Checkbox("Play a sound on failure", &cfg->failureSound)) changed = true;
+        Text("A ruined item and a merely damaged one get different cues.");
+
+        Spacing();
         Text("Levels lost on a protected failure. The drop is from the level the item");
         Text("HAD, not the one it was reaching for.");
         if (SliderInt("Levels lost", &cfg->downgradeLevels, 1, 6)) changed = true;
@@ -179,6 +183,17 @@ void __stdcall PTUI::RenderCraftingMenu() {
         Spacing();
         if (Checkbox("Reword the confirmation prompt", &cfg->fixConfirmWording)) changed = true;
         Text("Says 'repair' when the action is a repair, and shows the success chance.");
+    }
+
+    if (CollapsingHeader("Repair at the ceiling", ImGuiTreeNodeFlags_DefaultOpen)) {
+        Text("The bench greys out anything already at the quality your perks allow,");
+        Text("judging it on temper level alone. A worn item at that ceiling still has");
+        Text("condition to restore, so without this your best gear can never be");
+        Text("repaired once it is finished.");
+        Spacing();
+        if (Checkbox("Allow repairing items at the ceiling", &cfg->allowCeilingRepair))
+            changed = true;
+        Text("Repair only. An item with nothing to restore is still refused, free.");
     }
 
     if (CollapsingHeader("Diagnostics")) {

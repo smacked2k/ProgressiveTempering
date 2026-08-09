@@ -15,7 +15,8 @@ Built and tested on **1.6.1170**.
 - **Protected items downgrade instead of being destroyed** — Daedric artifacts and quest items by
   default, anything else via a keyword distributed with KID.
 - **Worn items are repaired, not gambled.** With a durability mod installed, a damaged item's bench
-  visit repairs it for free. Wear can never force a gamble to fix your own gear.
+  visit repairs it - same material cost as a temper, but no roll and nothing to lose. Items already
+  at the perk ceiling can be repaired too, which the bench normally refuses.
 - **The crafting menu is corrected** — vanilla previews the perk ceiling, which is wrong for every
   item under this mod.
 
@@ -63,6 +64,14 @@ Several things here are non-obvious and cost real time to establish:
   `TESForm*` the header declares — it has no vtable, so vtable-based validation silently rejects it.
   `+0x1C` is the projected health, not an actor value. `+0x18` is current health but floors at
   `1.0000`, so durability wear below 1.0 is invisible there. And `TESForm::formID` is at `0x14`.
+- **The bench greys a row from a NATIVE field, not the Flash one.** `SmithingItemEntry+0x20` is the
+  engine's "already as good as your perks allow" marker; its verdict is
+  `enabled == (materials present && marker == 0)`. The Flash `enabled` member is *regenerated* from
+  native on every list rebuild, so writing it succeeds, reads back correctly, and changes nothing.
+  Clearing the native marker lets the engine enable, render and craft the row by its own rules -
+  which is why no part of the craft has to be reimplemented.
+- **Row addresses are recycled** when the list rebuilds after a craft, so anything cached per row
+  must carry the row's `InventoryEntryData` as identity or it will be applied to a different item.
 - **SkyUI columns are user-definable** in `interface/skyui/config.txt`; no SkyUI patch is needed to
   add one.
 

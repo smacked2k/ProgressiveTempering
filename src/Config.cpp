@@ -65,8 +65,12 @@ void Config::Load() {
     downgradeLevels     = static_cast<int>(ini.GetLongValue("Failure", "DowngradeLevels", downgradeLevels));
     downgradeQuestItems = ini.GetBoolValue("Failure", "DowngradeQuestItems", downgradeQuestItems);
     downgradeAllItems   = ini.GetBoolValue("Failure", "DowngradeAllItems", downgradeAllItems);
+    failureSound        = ini.GetBoolValue("Failure", "FailureSound", failureSound);
+    breakSoundForm      = ini.GetValue("Failure", "BreakSoundForm", breakSoundForm.c_str());
     fixPreview          = ini.GetBoolValue("CraftingMenu", "FixPreview", fixPreview);
+    probeRows           = ini.GetBoolValue("Diagnostics", "ProbeRows", probeRows);
     fixConfirmWording   = ini.GetBoolValue("CraftingMenu", "FixConfirmWording", fixConfirmWording);
+    allowCeilingRepair  = ini.GetBoolValue("CraftingMenu", "AllowCeilingRepair", allowCeilingRepair);
     repairConfirmText   = ini.GetValue("CraftingMenu", "RepairConfirmText", repairConfirmText.c_str());
     temperConfirmText   = ini.GetValue("CraftingMenu", "TemperConfirmText", temperConfirmText.c_str());
 
@@ -119,6 +123,8 @@ void Config::Save() {
     ini.SetLongValue("Failure", "DowngradeLevels", downgradeLevels);
     ini.SetBoolValue("Failure", "DowngradeQuestItems", downgradeQuestItems);
     ini.SetBoolValue("Failure", "DowngradeAllItems", downgradeAllItems);
+    ini.SetBoolValue("Failure", "FailureSound", failureSound);
+    ini.SetValue("Failure", "BreakSoundForm", breakSoundForm.c_str());
 
     ini.SetBoolValue("Exemptions", "ExemptQuestItems", exemptQuestItems);
 
@@ -127,6 +133,7 @@ void Config::Save() {
 
     ini.SetBoolValue("CraftingMenu", "FixPreview", fixPreview);
     ini.SetBoolValue("CraftingMenu", "FixConfirmWording", fixConfirmWording);
+    ini.SetBoolValue("CraftingMenu", "AllowCeilingRepair", allowCeilingRepair);
 
     ini.SetBoolValue("Perk", "Enabled", perkEnabled);
 
@@ -143,6 +150,12 @@ void Config::ResolveForms() {
     if (const auto form = ParseForm(heartStoneForm))
         heartStone = form->As<RE::TESBoundObject>();
     logger::info("Heart stone form resolved: {}", heartStone ? "ok" : "MISSING (refund disabled)");
+
+    breakSound = nullptr;
+    if (const auto form = ParseForm(breakSoundForm))
+        breakSound = form->As<RE::BGSSoundDescriptorForm>();
+    logger::info("Break sound resolved: {}",
+                 breakSound ? "ok (plugin-owned)" : "MISSING - using vanilla descriptor");
 
     downgradeKeywordForm = nullptr;
     if (!downgradeKeyword.empty()) {

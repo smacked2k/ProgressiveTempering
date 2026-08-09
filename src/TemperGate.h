@@ -28,6 +28,12 @@ public:
     // carries the PROJECTED result when it isn't.
     static int LiveUnitsFor(RE::TESForm* a_form, int a_expectedLevel);
 
+    // Restore the most-worn stack of this form at a_expectedLevel to the top of its band.
+    // Used only for the ceiling-repair case: an item already at the perk ceiling has no
+    // temper left to attempt, so the engine's craft path does nothing for it and the
+    // restore has to be written here. Returns true if a stack was actually repaired.
+    static bool RepairToBandTop(RE::TESForm* a_form, int a_expectedLevel);
+
 private:
     // Health AND stack count. The count is what distinguishes "the game split this item
     // off an already-tempered pile" (that pile's count drops by one) from "this item came
