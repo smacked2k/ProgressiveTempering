@@ -61,12 +61,12 @@ public:
     // bench action becomes a free repair instead of a temper attempt.
     int repairBandThreshold{ 1 };
 
-    // Play a sound when an attempt fails - one cue for a ruined item, a lighter one for a
-    // protected item that only lost levels.
+    // Play a sound when an attempt fails - vanilla's lockpick-break snap, for both a ruined
+    // item and a protected one that only lost levels.
     bool failureSound{ true };
     // The mod's own descriptor, so a sound replacer overriding vanilla's cannot change the
-    // break cue. Falls back to vanilla's UIEnchantingItemDestroy if the ESP is absent - the
-    // DLL has to work before the plugin loads, as it does for the perk and the heart stone.
+    // cue. Falls back to vanilla's UILockpickingPickBreak if the ESP is absent - the DLL has
+    // to work before the plugin loads, as it does for the perk and the heart stone.
     std::string         breakSoundForm{ "0x000802|ProgressiveTempering.esp" };
     RE::BGSSoundDescriptorForm* breakSound{ nullptr };
 

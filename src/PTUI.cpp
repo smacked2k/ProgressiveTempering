@@ -147,7 +147,7 @@ void __stdcall PTUI::RenderFailure() {
 
         Spacing();
         if (Checkbox("Play a sound on failure", &cfg->failureSound)) changed = true;
-        Text("A ruined item and a merely damaged one get different cues.");
+        Text("Vanilla's lockpick-break snap, for a ruined item and a damaged one alike.");
 
         Spacing();
         Text("Levels lost on a protected failure. The drop is from the level the item");

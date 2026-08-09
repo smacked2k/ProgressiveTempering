@@ -137,30 +137,28 @@ namespace {
         const auto audio = RE::BSAudioManager::GetSingleton();
         if (!audio) return;
 
-        // The break cue is the mod's OWN descriptor, pointing at vanilla's audio file, so a
-        // replacer that overrides UIEnchantingItemDestroy cannot change it. (A loose-file
-        // replacement of the .wav itself still reaches it - only the record is owned.)
+        // One cue for both outcomes: the short metallic snap vanilla uses for a lockpick
+        // breaking. The enchanting "item destroyed" sound was tried for the ruined case and
+        // did not fit - it reads as a crafting-menu confirmation rather than something
+        // going wrong, and it overlaps the bench's own craft sound.
+        //
+        // It plays from the mod's OWN descriptor (which points at vanilla's audio files) so
+        // a replacer overriding UILockpickingPickBreak cannot change it. Only the record is
+        // owned; a loose-file replacement of the .wav itself would still apply.
         //
         // Play reports whether it actually started, so the descriptor is tried directly,
-        // then by form id, then vanilla's - rather than assuming one of them worked. The
-        // owned record resolved fine and still produced no sound, so silence here is a
-        // property of the record or the lookup, not of the call site.
-        if (a_destroyed) {
-            bool played = false;
-            if (cfg->breakSound) {
-                played = audio->Play(static_cast<RE::BSISoundDescriptor*>(cfg->breakSound));
-                if (!played) played = audio->Play(cfg->breakSound->GetFormID());
-            }
-            if (!played) {
-                played = audio->Play(0x000C8C76);  // UIEnchantingItemDestroy
-                logger::info("    -> break sound: owned descriptor silent, used vanilla ({})",
-                             played);
-            }
-            return;
+        // then by form id, then vanilla's - rather than assuming one of them worked.
+        bool played = false;
+        if (cfg->breakSound) {
+            played = audio->Play(static_cast<RE::BSISoundDescriptor*>(cfg->breakSound));
+            if (!played) played = audio->Play(cfg->breakSound->GetFormID());
         }
-
-        // UILockpickingPickBreak - a short metallic snap, for a failure the item survived.
-        audio->Play(0x000C1916);
+        if (!played) {
+            played = audio->Play(0x000C1916);  // UILockpickingPickBreak
+            logger::info("    -> failure sound: owned descriptor silent, used vanilla ({})",
+                         played);
+        }
+        (void)a_destroyed;  // same cue either way, for now
     }
 
     // Every stack of this form with its true health, so a report of "it changed two items"
