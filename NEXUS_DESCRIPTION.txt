@@ -97,7 +97,7 @@ The perk can be disabled entirely if you would rather not have it in your tree a
 [list]
 [*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/109899][b]Equipment Durability System NG[/b][/url]
 [i][color=#ffffff]Gives gear condition that degrades with use, which is what makes the repair behaviour meaningful — without it nothing ever wears, so bench visits are only ever tempering. It also names the tiers past Legendary, which vanilla has no words for.[/color][/i][/font][/*]
-[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/133089][b]Forgemaster[/b][/url]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/114767][b]Forgemaster[/b][/url]
 [i][color=#ffffff]Replaces smithing perks with quality tiers that reach far past Legendary, which is what gives the climb somewhere to go. On vanilla perks the ceiling is Legendary, so everything still works, the ladder is just a much shorter one.
 
 The installer includes an optional patch for it. Forgemaster spends a heart stone on every craft, which is right when one temper finishes an item and wrong when it takes eight. The patch hands that job to this mod, which spends one only on a step that actually reaches Grandmaster.[/color][/i][/font][/*]
