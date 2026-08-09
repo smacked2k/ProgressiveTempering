@@ -1,0 +1,137 @@
+[center][font=Georgia][size=6][color=#4682B4][b]PROGRESSIVE TEMPERING[/b][/color][/size][/font]
+
+[font=Verdana]Tempering takes an item straight to the best quality your perks allow, in one click. This makes it one level at a time, and every attempt can ruin the item.[/font][/center]
+
+[line]
+
+[size=5][color=#4682B4][font=Georgia][b]OVERVIEW[/b][/font][/color][/size]
+
+[font=Verdana]At a grindstone, vanilla hands you the maximum your smithing perks permit in a single action. There is no decision in it and nothing at stake — you press the button and the item is finished.
+
+Progressive Tempering makes each visit worth exactly one level, and gives each attempt a chance to destroy what you are working on. The chance climbs steeply with the level you are reaching for: the first few are near certain, and the last few are a real gamble. Getting a weapon to the top is a run of successes, not a button press.
+
+Your smithing skill and a new perk shrink the odds against you, but never remove them.[/font]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]HOW IT WORKS[/b][/color][/size][/font]
+
+[font=Verdana][b]One level per attempt[/b]
+Each bench action advances the item a single tier. Above the sixth tier it moves two at a time, so mods that add tiers past Legendary do not turn the climb into a grind.
+
+[b]Every attempt can fail[/b]
+Failure destroys the item. The chance is set per target level, then reduced by your Smithing skill and by the Steady Hand perk. The confirmation prompt tells you the exact odds before you commit — no guessing, no wiki.
+
+[b]Artifacts lose a level instead[/b]
+Daedric artifacts and quest items are protected: a failed attempt costs them a tier rather than destroying them. Anything else can be protected by tagging it with a keyword, so items from any mod can be added without touching a plugin.
+
+[b]Damaged gear is repaired, not gambled[/b]
+If you use a durability mod, a worn item's bench visit repairs it instead — free, no roll. Wear can never force you into a gamble to fix your own equipment.
+
+[b]The menu tells the truth[/b]
+Vanilla previews the maximum your perks allow, which would be wrong for every item under this mod. The preview is corrected to the level you will actually get, and the prompt says "repair" when the action is a repair.[/font]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]STEADY HAND[/b][/color][/size][/font]
+
+[font=Verdana]One perk, added to the Smithing tree at skill 40 through Perk Adjuster, so it slots into whatever perk overhaul you use without conflicting with it.
+
+It cuts the remaining failure chance by a fifth. Small on a safe attempt, and the difference between a coin flip and a favourite at the top end.
+
+The perk can be disabled entirely in the settings if you would rather not have it in your tree.[/font]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]SETTINGS[/b][/color][/size][/font]
+
+[font=Verdana]Everything is adjustable in game through [url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url], or by editing the ini. The menu shows your live odds as you tune, so you are reading real numbers rather than guessing at abstract ones.[/font]
+
+[spoiler][font=Verdana][b]Stepping[/b][/font]
+
+[list]
+[*][font=Verdana][color=#4682B4][b]Step size[/b][/color]
+[i][color=#ffffff]Levels gained per successful attempt.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Large step above level[/b][/color]
+[i][color=#ffffff]Past this tier, use the larger step. Keeps the very top of the range from becoming a slog when a perk mod adds tiers beyond Legendary.[/color][/i][/font][/*]
+[/list]
+[font=Verdana]
+[b]Break chance[/b][/font]
+
+[list]
+[*][font=Verdana][color=#4682B4][b]Base chance per level[/b][/color]
+[i][color=#ffffff]The chance of ruining the item, set separately for every target tier. The menu shows what each one works out to for your character right now.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Skill scaling[/b][/color]
+[i][color=#ffffff]How much Smithing shrinks the danger. It scales with your skill and peaks at 100 — it never removes the risk.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Steady Hand[/b][/color]
+[i][color=#ffffff]Enable or disable the perk, and set how much it helps.[/color][/i][/font][/*]
+[/list]
+[font=Verdana]
+[b]Failure[/b][/font]
+
+[list]
+[*][font=Verdana][color=#4682B4][b]Downgrade all items[/b][/color]
+[i][color=#ffffff]Nothing is ever destroyed — every failure costs a level instead. Turns the mod from gambling your item into gambling your progress.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Protect quest items[/b][/color]
+[i][color=#ffffff]On by default. A quest can check an item's state, so destroying one can break it.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Levels lost[/b][/color]
+[i][color=#ffffff]How far a protected item falls when an attempt fails.[/color][/i][/font][/*]
+[/list]
+[font=Verdana]
+[b]Crafting menu[/b][/font]
+
+[list]
+[*][font=Verdana][color=#4682B4][b]Correct the preview[/b][/color]
+[i][color=#ffffff]Show the level you will actually reach rather than the maximum your perks allow.[/color][/i][/font][/*]
+[*][font=Verdana][color=#4682B4][b]Reword the prompt[/b][/color]
+[i][color=#ffffff]Say "repair" when the action is a repair, and show the success chance.[/color][/i][/font][/*]
+[/list]
+[/spoiler]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]BUILT WITH THESE IN MIND[/b][/color][/size][/font]
+
+[font=Verdana][b]Neither is required, and the mod works fully without them — but this was designed around both, and they are what it is best with.[/b][/font]
+
+[list]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/109899][b]Equipment Durability System NG[/b][/url]
+[i][color=#ffffff]Gives gear condition that degrades with use, which is what makes the repair behaviour meaningful — without it nothing ever wears, so bench visits are only ever tempering. It also names the tiers past Legendary, which vanilla has no words for.[/color][/i][/font][/*]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/133089][b]Forgemaster[/b][/url]
+[i][color=#ffffff]Replaces smithing perks with quality tiers that reach far past Legendary, which is what gives the climb somewhere to go. On vanilla perks the ceiling is Legendary and the mod is simply "one level per attempt, with risk" — correct, but a much shorter ladder.
+
+The installer includes an optional patch for it. Forgemaster spends a heart stone on every craft, which is right when one temper finishes an item and wrong when it takes eight. The patch hands that job to this mod, which spends one only on a step that actually reaches Grandmaster.[/color][/i][/font][/*]
+[/list]
+
+[font=Verdana][color=#666666]Also fine alongside: Portable Tempering (its reduced ceiling is respected automatically), Temper and Recharge Services (an NPC smith is an alternative to gambling, at a price), and any perk overhaul — the mod reads whatever ceiling your perks produce rather than assuming its own.[/color][/font]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]REQUIREMENTS[/b][/color][/size][/font]
+
+[font=Verdana][b]Required[/b][/font]
+[list]
+[*][font=Verdana][url=https://skse.silverlock.org/]SKSE64[/url] and [url=https://www.nexusmods.com/skyrimspecialedition/mods/32444]Address Library for SKSE Plugins[/url][/font][/*]
+[/list]
+[font=Verdana][b]Optional[/b][/font]
+[list]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/55728]Keyword Item Distributor[/url] — for the artifact protection lists. Choose "Nothing protected" in the installer and you do not need it.[/font][/*]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/127999]Perk Adjuster[/url] — places Steady Hand in the Smithing tree. Without it the perk simply is not added and everything else works.[/font][/*]
+[*][font=Verdana][url=https://www.nexusmods.com/skyrimspecialedition/mods/120352]SKSE Menu Framework[/url] — for the in-game settings menu. Without it, edit the ini.[/font][/*]
+[/list]
+
+[line]
+
+[font=Georgia][size=5][color=#4682B4][b]COMPATIBILITY[/b][/color][/size][/font]
+
+[font=Verdana]The plugin is ESL flagged and holds two records: the Steady Hand perk and one keyword. It edits nothing vanilla and touches no leveled lists.
+
+[b]Skyrim SE and AE.[/b] Built and tested on 1.6.1170.
+
+[b]Do not use with Tempering Break Chance.[/b] Both roll for failure, so together you get two rolls per attempt.
+
+Safe to add mid-playthrough. Removing it leaves your items at whatever level they had reached — nothing is written to your save.
+
+[color=#666666]The mod does no work during normal play. It has no update loop and no polling; it wakes only when you open a crafting menu.[/color][/font]
+
+[color=#3d85c6][size=2][font=Verdana][b][url=https://github.com/smacked2k/ProgressiveTempering]SOURCE[/url][/b][/font][/size][/color]

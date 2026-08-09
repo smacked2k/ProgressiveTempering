@@ -1,0 +1,13 @@
+{
+    "additions": [
+        {
+            "perk": "0x800|ProgressiveTempering.esp",
+            "skill": "0x450|Skyrim.esm",
+            "x": 9.0,
+            "y": 0.4,
+            "parents": [
+                "0x81A|Forgemaster.esp"
+            ]
+        }
+    ]
+}

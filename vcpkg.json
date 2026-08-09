@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "progressive-tempering",
+  "version-string": "0.1.0",
+  "description": "Progressive Tempering - one level per temper, with a chance of failure.",
+  "dependencies": [
+    "commonlibsse-ng",
+    "spdlog",
+    "simpleini"
+  ]
+}
+

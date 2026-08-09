@@ -1,0 +1,16 @@
+# Build output
+build/
+out/
+.vs/
+.vscode/
+CMakeUserPresets.json
+
+# vcpkg brings its own tree in per-build
+vcpkg_installed/
+
+# Packaged release artefacts - rebuilt from package/ by CI or by hand
+package/
+*.zip
+
+# Machine-specific deploy path (CMake includes it OPTIONAL, so absence is fine)
+local.cmake
