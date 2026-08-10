@@ -443,17 +443,24 @@ void TemperGate::OnTempered(RE::TESForm* a_form) {
         const int droppedLevel = (std::max)(0, preLevel - cfg->downgradeLevels);
         const int droppedUnits = Units::TopOfBand(droppedLevel);
 
-        logger::info("    -> FAILED, but protected. Downgrading {} -> {} (units {}).",
-                     preLevel, droppedLevel, droppedUnits);
+        logger::info("    -> FAILED, but protected. {} {} -> {} (units {}), reverting the "
+                     "engine's write of {}.",
+                     droppedLevel == preLevel ? "Nothing to downgrade;" : "Downgrading",
+                     preLevel, droppedLevel, droppedUnits, postUnits);
 
         PlayFailureSound(false);
-        if (droppedLevel == preLevel) {
-            Notify(std::string(a_form->GetName()) + " survived the attempt.");
-        } else {
-            WriteUnits(target.list, droppedUnits);
-            Notify(std::string(a_form->GetName()) + " was damaged by the attempt.");
-        }
-        _snapshot[target.list] = { a_form, droppedUnits, target.count };
+
+        // The ENGINE has already written the new level by the time this runs, so a failure
+        // that writes nothing silently GRANTS the temper it just refused. That is what
+        // happened to a protected item at +0: nothing to downgrade, so nothing was written,
+        // and the item kept the +1 the roll had denied it. Every failure path must write.
+        const int restored = (droppedLevel == preLevel) ? preUnits : droppedUnits;
+        WriteUnits(target.list, restored);
+
+        Notify(droppedLevel == preLevel
+                   ? "Temper failed."
+                   : std::string(a_form->GetName()) + " was damaged by the attempt.");
+        _snapshot[target.list] = { a_form, restored, target.count };
         return;
     }
 
