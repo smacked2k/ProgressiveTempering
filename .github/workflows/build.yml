@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main, master, commonlib-update]
+    branches: [main, master, rebuild]
     tags: ["v*"]
   pull_request:
   workflow_dispatch:
