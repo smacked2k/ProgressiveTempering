@@ -4,8 +4,12 @@
   "version-string": "0.1.0",
   "description": "Progressive Tempering - one level per temper, with a chance of failure.",
   "dependencies": [
-    "commonlibsse-ng",
-    "spdlog",
+    "commonlib-shared",
+    "directxmath",
+    "directxtk",
+    "rapidcsv",
+    {"name":"spdlog", "default-features":false,"features":["wchar"]},
+    "xbyak",
     "simpleini"
   ]
 }

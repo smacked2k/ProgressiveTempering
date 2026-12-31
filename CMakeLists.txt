@@ -8,7 +8,17 @@ project(
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(CommonLibSSE CONFIG REQUIRED)
+include(FetchContent)
+set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  CommonLibSSE
+  GIT_REPOSITORY https://github.com/alandtse/CommonLibSSE-NG.git
+  GIT_TAG 2893e6b72fb5682dd462582dfdbdba4b832e8156
+  EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(CommonLibSSE)
+include("${commonlibsse_SOURCE_DIR}/cmake/CommonLibSSE.cmake")
+
 find_path(SIMPLEINI_INCLUDE_DIRS "SimpleIni.h" REQUIRED)
 
 add_commonlibsse_plugin(
@@ -34,7 +44,7 @@ target_precompile_headers(${PROJECT_NAME} PRIVATE src/PCH.h)
 target_compile_definitions(${PROJECT_NAME} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 
 if(MSVC)
-    target_compile_options(${PROJECT_NAME} PRIVATE /permissive- /Zc:preprocessor /utf-8 /W4)
+  target_compile_options(${PROJECT_NAME} PRIVATE /permissive- /Zc:preprocessor /utf-8 /W4)
 endif()
 
 # Optional: drop a local.cmake next to this file with a POST_BUILD copy into the
